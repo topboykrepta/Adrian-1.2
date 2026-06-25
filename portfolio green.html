@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adrian Charles Portfolio</title>
+  <style>
+        :root {
+            --bg: #03150d;
+            --panel: rgba(4, 26, 16, 0.88);
+            --panel-strong: #071c12;
+            --text: #d1fae5;
+            --muted: rgba(209, 250, 229, 0.72);
+            --accent: #00ff41;
+            --accent-soft: rgba(0, 255, 65, 0.18);
+            --border: rgba(16, 185, 129, 0.22);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace;
+            background:
+                radial-gradient(circle at top, rgba(0, 255, 65, 0.14), transparent 32%),
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.12), transparent 26%),
+                linear-gradient(180deg, #020b07 0%, #05140d 45%, var(--bg) 100%);
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+
+        .min-h-screen { min-height: 100vh; }
+        .fixed { position: fixed; }
+        .top-0 { top: 0; }
+        .w-full { width: 100%; }
+        .z-50 { z-index: 50; }
+        .bg-black\/90 { background: rgba(0, 0, 0, 0.9); }
+        .backdrop-blur { backdrop-filter: blur(18px); }
+        .border-b { border-bottom: 1px solid; }
+        .border-t { border-top: 1px solid; }
+        .border-green-900\/50 { border-color: rgba(20, 83, 45, 0.5); }
+        .border-green-900\/30 { border-color: rgba(20, 83, 45, 0.3); }
+        .border-green-400 { border-color: #22c55e; }
+        .border-2 { border-width: 2px; border-style: solid; }
+        .border { border-width: 1px; border-style: solid; }
+        .bg-green-950 { background: #022c22; }
+        .bg-green-400 { background: #22c55e; }
+        .bg-green-900\/50 { background: rgba(20, 83, 45, 0.5); }
+        .text-green-100 { color: #d1fae5; }
+        .text-green-200\/80 { color: rgba(187, 247, 208, 0.8); }
+        .text-green-300 { color: #86efac; }
+        .text-green-300\/60 { color: rgba(134, 239, 172, 0.6); }
+        .text-green-300\/70 { color: rgba(134, 239, 172, 0.7); }
+        .text-green-400 { color: #4ade80; }
+        .text-green-400\/60 { color: rgba(74, 222, 128, 0.6); }
+        .text-green-600 { color: #16a34a; }
+        .hover\:text-green-100:hover { color: #d1fae5; }
+        .hover\:text-green-300:hover { color: #86efac; }
+        .hover\:cursor-pointer:hover { cursor: pointer; }
+        .transition-colors { transition: color 0.2s ease; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+        .block { display: block; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .text-center { text-align: center; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-6 { gap: 1.5rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+        .pt-24 { padding-top: 6rem; }
+        .pb-16 { padding-bottom: 4rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mt-4 { margin-top: 1rem; }
+        .p-4 { padding: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+        .rounded-lg { border-radius: 0.75rem; }
+        .overflow-hidden { overflow: hidden; }
+        .object-cover { object-fit: cover; }
+        .font-bold { font-weight: 700; }
+        .text-lg { font-size: 1.125rem; }
+        .text-sm { font-size: 0.875rem; }
+        .leading-relaxed { line-height: 1.75; }
+        .w-28 { width: 7rem; }
+        .h-28 { height: 7rem; }
+        .w-full { width: 100%; }
+        .h-40 { height: 10rem; }
+        .h-2 { height: 0.5rem; }
+        .h-full { height: 100%; }
+        .opacity-80 { opacity: 0.8; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-3xl { max-width: 48rem; }
+        .max-w-5xl { max-width: 64rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .nav-link.active { color: var(--accent); }
+        .nav-shell {
+            max-width: 68rem;
+            margin: 1rem auto 0;
+            padding: 0.85rem 1rem;
+            border: 1px solid rgba(0, 255, 65, 0.14);
+            border-radius: 1.1rem;
+            background: linear-gradient(180deg, rgba(5, 20, 13, 0.95), rgba(3, 12, 8, 0.88));
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+        }
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .nav-mark {
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 0.65rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 255, 65, 0.24), rgba(16, 185, 129, 0.08));
+            border: 1px solid rgba(0, 255, 65, 0.24);
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            padding: 0.45rem 0.7rem;
+            border-radius: 9999px;
+        }
+        .nav-link:hover {
+            background: rgba(0, 255, 65, 0.08);
+        }
+        .nav-cta {
+            padding: 0.55rem 0.9rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(0, 255, 65, 0.24);
+            background: rgba(0, 255, 65, 0.08);
+            color: var(--text);
+            white-space: nowrap;
+        }
+        .nav-cta:hover {
+            background: rgba(0, 255, 65, 0.14);
+            border-color: rgba(0, 255, 65, 0.4);
+        }
+        .prompt::before { content: '> '; color: var(--accent); }
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--accent);
+            width: 0;
+            animation: typeIn 2s steps(40) forwards, blink 1s step-end infinite alternate;
+        }
+        .skill-bar { width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .skill-bar.animate { width: var(--skill-width); }
+        .terminal-card {
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            background: rgba(3, 17, 10, 0.8);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .terminal-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.14);
+            transform: translateY(-4px);
+        }
+        .canva-text { letter-spacing: 0.01em; }
+        .canva-image { background: #082418; }
+        .typewriter-caret::after {
+            content: '';
+            display: inline-block;
+            width: 0.6ch;
+            height: 1em;
+            margin-left: 0.15ch;
+            vertical-align: -0.12em;
+            background: var(--accent);
+            animation: blink 1s step-end infinite;
+        }
+        .responsive-nav { font-size: clamp(0.95rem, 0.8rem + 0.4vw, 1.05rem); }
+        .responsive-brand { font-size: clamp(1rem, 0.9rem + 0.6vw, 1.15rem); }
+        .responsive-hero-name { font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem); line-height: 0.95; }
+        .responsive-hero-tagline { font-size: clamp(1rem, 0.9rem + 0.8vw, 1.35rem); }
+        .responsive-body { font-size: clamp(0.98rem, 0.92rem + 0.25vw, 1.1rem); }
+        .responsive-heading { font-size: clamp(1.3rem, 1.1rem + 1vw, 2rem); }
+        .responsive-project-title { font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem); }
+        .social-link {
+            width: 3rem;
+            height: 3rem;
+            border: 1px solid rgba(74, 222, 128, 0.24);
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .social-link:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+        .social-link svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+        .page-shell {
+            position: relative;
+        }
+        .page-shell::before,
+        .page-shell::after {
+            content: '';
+            position: fixed;
+            inset: auto;
+            pointer-events: none;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.28;
+        }
+        .page-shell::before {
+            width: 18rem;
+            height: 18rem;
+            top: -4rem;
+            right: -4rem;
+            background: rgba(34, 197, 94, 0.18);
+        }
+        .page-shell::after {
+            width: 22rem;
+            height: 22rem;
+            left: -6rem;
+            bottom: 8rem;
+            background: rgba(16, 185, 129, 0.12);
+        }
+        @keyframes blink { 0%,50% { opacity:1 } 51%,100% { opacity:0 } }
+        @keyframes typeIn { from { width:0 } to { width:100% } }
+        @media (min-width: 768px) {
+            .md\:flex { display: flex; }
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+    </style>
+    <script>
+     const portfolioContent = {
+        navLogo: 'Adrian Charles',
+        navAbout: 'About',
+        navSkills: 'Skills',
+        navProjects: 'Projects',
+        navContact: 'Contact',
+        heroName: 'Adrian Charles',
+        heroTagline: 'Frontend Developer and creative technologist',
+        heroDesc: 'I build clean, responsive web experiences with a focus on motion, accessibility, and polished details.',
+        aboutHeading: 'About',
+        aboutText: 'I design and build portfolio sites, product pages, and interactive interfaces that feel fast and intentional. My work blends strong visual direction with practical frontend implementation.',
+        skillsHeading: 'Skills',
+        skill1: 'Web Development',
+        skill2: 'Responsive Layouts',
+        skill3: 'Animation and Motion',
+        skill4: 'Cybersecurity',
+        projectsHeading: 'Projects',
+        project1Title: 'Portfolio System',
+        project1Desc: 'A modular personal site with reusable sections and a terminal-inspired visual theme.',
+        project2Title: 'Campaign Landing Page',
+        project2Desc: 'A focused marketing page with bold typography, clear hierarchy, and conversion-friendly structure.',
+        project3Title: 'Interactive Dashboard',
+        project3Desc: 'A clean data view with compact UI patterns and emphasis on readability.',
+        contactHeading: 'Let\'s build something',
+        contactText: 'Available for freelance work, collaborations, and focused frontend builds.',
+        footerText: 'Adrian Charles Portfolio'
+     };
+
+     const svgDataUri = (label, fill) => {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="none"><rect width="800" height="500" fill="${fill}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#d1fae5" font-family="Space Mono, monospace" font-size="42" font-weight="700">${label}</text></svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+     };
+
+      const typeText = (element, text, speed = 24, startDelay = 0, onComplete) => {
+        if (!element) return;
+          if (element.dataset.typed === '1') return;
+          element.dataset.typed = '1';
+        element.textContent = '';
+        element.classList.add('typewriter-caret');
+        const characters = Array.from(text || '');
+        let index = 0;
+
+        const tick = () => {
+            element.textContent = characters.slice(0, index).join('');
+            if (index < characters.length) {
+                index += 1;
+                window.setTimeout(tick, speed);
+            } else {
+                element.classList.remove('typewriter-caret');
+                if (typeof onComplete === 'function') onComplete();
+            }
+        };
+
+        window.setTimeout(tick, startDelay);
+     };
+
+     const syncResponsiveType = () => {
+        const width = window.innerWidth;
+        const root = document.documentElement;
+        root.style.setProperty('--hero-spacing', width < 640 ? '0.85rem' : '1rem');
+     };
+
+      const typedTargets = [
+          ['[data-template-id="nav-logo"]', portfolioContent.navLogo, 'responsive-brand', 'nav'],
+          ['[data-template-id="nav-about"]', portfolioContent.navAbout, 'responsive-nav', 'nav'],
+          ['[data-template-id="nav-skills"]', portfolioContent.navSkills, 'responsive-nav', 'nav'],
+          ['[data-template-id="nav-projects"]', portfolioContent.navProjects, 'responsive-nav', 'nav'],
+          ['[data-template-id="nav-contact"]', portfolioContent.navContact, 'responsive-nav', 'nav'],
+          ['[data-template-id="hero-name"]', portfolioContent.heroName, 'responsive-hero-name', 'hero'],
+          ['[data-template-id="hero-tagline"]', portfolioContent.heroTagline, 'responsive-hero-tagline', 'hero'],
+          ['[data-template-id="hero-desc"]', portfolioContent.heroDesc, 'responsive-body', 'hero'],
+          ['[data-template-id="about-heading"]', portfolioContent.aboutHeading, 'responsive-heading', 'about'],
+          ['[data-template-id="about-text"]', portfolioContent.aboutText, 'responsive-body', 'about'],
+          ['[data-template-id="skills-heading"]', portfolioContent.skillsHeading, 'responsive-heading', 'skills'],
+          ['[data-template-id="skill-1-name"]', portfolioContent.skill1, 'responsive-body', 'skills'],
+          ['[data-template-id="skill-2-name"]', portfolioContent.skill2, 'responsive-body', 'skills'],
+          ['[data-template-id="skill-3-name"]', portfolioContent.skill3, 'responsive-body', 'skills'],
+          ['[data-template-id="skill-4-name"]', portfolioContent.skill4, 'responsive-body', 'skills'],
+          ['[data-template-id="projects-heading"]', portfolioContent.projectsHeading, 'responsive-heading', 'projects'],
+          ['[data-template-id="project-1-title"]', portfolioContent.project1Title, 'responsive-project-title', 'projects'],
+          ['[data-template-id="project-1-desc"]', portfolioContent.project1Desc, 'responsive-body', 'projects'],
+          ['[data-template-id="project-2-title"]', portfolioContent.project2Title, 'responsive-project-title', 'projects'],
+          ['[data-template-id="project-2-desc"]', portfolioContent.project2Desc, 'responsive-body', 'projects'],
+          ['[data-template-id="project-3-title"]', portfolioContent.project3Title, 'responsive-project-title', 'projects'],
+          ['[data-template-id="project-3-desc"]', portfolioContent.project3Desc, 'responsive-body', 'projects'],
+          ['[data-template-id="contact-heading"]', portfolioContent.contactHeading, 'responsive-heading', 'contact'],
+          ['[data-template-id="contact-text"]', portfolioContent.contactText, 'responsive-body', 'contact'],
+          ['[data-template-id="footer-text"]', portfolioContent.footerText, 'responsive-body', 'footer']
+      ];
+
+     document.addEventListener('DOMContentLoaded', () => {
+          typedTargets.forEach(([selector, value, responsiveClass, group]) => {
+                const element = document.querySelector(selector);
+                if (!element) return;
+                element.classList.add(responsiveClass);
+                element.dataset.typeText = value;
+                element.dataset.typeGroup = group;
+                element.dataset.typed = '0';
+                element.textContent = '';
+        });
+
+        const profilePhoto = document.querySelector('[data-template-id="profile-photo"]');
+        if (profilePhoto) profilePhoto.src = svgDataUri('AC', '#052e16');
+
+        const projectImages = [
+         ['project-1-img', svgDataUri('Portfolio System', '#064e3b')],
+         ['project-2-img', svgDataUri('Landing Page', '#14532d')],
+         ['project-3-img', svgDataUri('Dashboard', '#166534')]
+        ];
+        projectImages.forEach(([id, src]) => {
+         const image = document.querySelector(`[data-template-id="${id}"]`);
+         if (image) image.src = src;
+        });
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+         window.lucide.createIcons();
+        }
+
+        const startGroupTyping = (groupName) => {
+            const groupTargets = typedTargets.filter(([, , , group]) => group === groupName);
+            groupTargets.forEach(([selector, , , group], index) => {
+                const element = document.querySelector(selector);
+                if (!element || element.dataset.typed === '1') return;
+                typeText(element, element.dataset.typeText || '', group === 'nav' ? 18 : 22, index * 60);
+            });
+        };
+
+        const typedSections = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                startGroupTyping(entry.target.id || '');
+            });
+        }, { threshold: 0.35 });
+
+        document.querySelectorAll('section[id]').forEach((section) => typedSections.observe(section));
+        startGroupTyping('nav');
+
+        const interactiveSelectors = '.nav-brand, .nav-link, .nav-cta, .terminal-card, .social-link';
+        document.querySelectorAll(interactiveSelectors).forEach((element) => {
+            element.addEventListener('mouseenter', () => {
+                const group = element.closest('section[id]')?.id || (element.matches('.nav-brand, .nav-link, .nav-cta') ? 'nav' : '');
+                if (group) startGroupTyping(group);
+            });
+            element.addEventListener('focusin', () => {
+                const group = element.closest('section[id]')?.id || (element.matches('.nav-brand, .nav-link, .nav-cta') ? 'nav' : '');
+                if (group) startGroupTyping(group);
+            });
+        });
+
+        syncResponsiveType();
+        window.addEventListener('resize', syncResponsiveType);
+     });
+    </script></head>
+    <body id="top" data-template-id="__page-root" class="page-shell min-h-screen text-green-100">
+    <nav class="fixed top-0 w-full z-50">
+     <div class="nav-shell">
+        <div class="flex justify-between items-center gap-6">
+        <a href="#top" class="nav-brand canva-text font-bold text-lg">
+            <span class="nav-mark" aria-hidden="true">AC</span>
+            <span data-template-id="nav-logo"></span>
+         </a>
+             <div class="nav-links hidden md:flex">
+            <a href="#about" class="nav-link text-sm text-green-300 hover:text-green-100" data-template-id="nav-about"></a> <a href="#skills" class="nav-link text-sm text-green-300 hover:text-green-100" data-template-id="nav-skills"></a> <a href="#projects" class="nav-link text-sm text-green-300 hover:text-green-100" data-template-id="nav-projects"></a> <a href="#contact" class="nav-link text-sm text-green-300 hover:text-green-100" data-template-id="nav-contact"></a>
+         </div>
+         <a href="#contact" class="nav-cta text-sm">Say Hello</a>
+    </div>
+   </div>
+  </nav>
+  <header class="flex items-center justify-center pt-24 pb-16 px-6" style="min-height:calc(85 * min(var(--vh,1vh),1vh))">
+   <div class="text-center max-w-2xl">
+    <img data-template-id="profile-photo" class="canva-image w-28 h-28 rounded-full mx-auto mb-6 border-2 border-green-400 object-cover" loading="lazy">
+    <h1 data-template-id="hero-name" class="canva-text font-bold mb-3"></h1>
+    <p data-template-id="hero-tagline" class="canva-text typing mb-6"></p>
+    <p data-template-id="hero-desc" class="canva-text text-green-300/70 mt-4"></p>
+   </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-6">
+   <section id="about" class="py-16">
+    <h2 data-template-id="about-heading" class="canva-text font-bold mb-4 prompt"></h2>
+    <p data-template-id="about-text" class="canva-text text-green-200/80 leading-relaxed max-w-3xl"></p>
+   </section>
+   <section id="skills" class="py-16">
+    <h2 data-template-id="skills-heading" class="canva-text font-bold mb-8 prompt"></h2>
+    <div class="grid md:grid-cols-2 gap-5" id="skills-grid">
+     <div>
+      <div class="flex justify-between mb-1">
+       <span data-template-id="skill-1-name" class="canva-text text-sm"></span><span class="text-green-400 text-sm">90%</span>
+      </div>
+      <div class="h-2 bg-green-950 rounded-full overflow-hidden">
+       <div class="skill-bar h-full bg-green-400 rounded-full" style="--skill-width:90%"></div>
+      </div>
+     </div>
+     <div>
+      <div class="flex justify-between mb-1">
+       <span data-template-id="skill-2-name" class="canva-text text-sm"></span><span class="text-green-400 text-sm">85%</span>
+      </div>
+      <div class="h-2 bg-green-950 rounded-full overflow-hidden">
+       <div class="skill-bar h-full bg-green-400 rounded-full" style="--skill-width:85%"></div>
+      </div>
+     </div>
+     <div>
+      <div class="flex justify-between mb-1">
+       <span data-template-id="skill-3-name" class="canva-text text-sm"></span><span class="text-green-400 text-sm">80%</span>
+      </div>
+      <div class="h-2 bg-green-950 rounded-full overflow-hidden">
+       <div class="skill-bar h-full bg-green-400 rounded-full" style="--skill-width:80%"></div>
+      </div>
+     </div>
+     <div>
+      <div class="flex justify-between mb-1">
+       <span data-template-id="skill-4-name" class="canva-text text-sm"></span><span class="text-green-400 text-sm">75%</span>
+      </div>
+      <div class="h-2 bg-green-950 rounded-full overflow-hidden">
+       <div class="skill-bar h-full bg-green-400 rounded-full" style="--skill-width:75%"></div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="projects" class="py-16">
+    <h2 data-template-id="projects-heading" class="canva-text font-bold mb-8 prompt"></h2>
+    <div class="grid md:grid-cols-3 gap-6"><a href="#" target="_blank" rel="noopener noreferrer" data-template-id="project-1-card" class="canva-card terminal-card rounded-lg overflow-hidden block hover:cursor-pointer"><img data-template-id="project-1-img" class="canva-image w-full h-40 object-cover opacity-80" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="project-1-title" class="canva-text font-bold mb-2"></h3>
+       <p data-template-id="project-1-desc" class="canva-text text-sm text-green-300/60"></p>
+      </div></a> <a href="#" target="_blank" rel="noopener noreferrer" data-template-id="project-2-card" class="canva-card terminal-card rounded-lg overflow-hidden block hover:cursor-pointer"><img data-template-id="project-2-img" class="canva-image w-full h-40 object-cover opacity-80" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="project-2-title" class="canva-text font-bold mb-2"></h3>
+       <p data-template-id="project-2-desc" class="canva-text text-sm text-green-300/60"></p>
+      </div></a> <a href="#" target="_blank" rel="noopener noreferrer" data-template-id="project-3-card" class="canva-card terminal-card rounded-lg overflow-hidden block hover:cursor-pointer"><img data-template-id="project-3-img" class="canva-image w-full h-40 object-cover opacity-80" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="project-3-title" class="canva-text font-bold mb-2"></h3>
+       <p data-template-id="project-3-desc" class="canva-text text-sm text-green-300/60"></p>
+      </div></a>
+    </div>
+   </section>
+    <section id="contact" class="py-16 text-center">
+    <h2 data-template-id="contact-heading" class="canva-text font-bold mb-4"></h2>
+    <p data-template-id="contact-text" class="canva-text text-green-300/60 mb-8"></p>
+    <div class="flex justify-center gap-6">
+         <a href="#" target="_blank" rel="noopener noreferrer" class="social-link text-green-400/60 hover:text-green-300 transition-colors" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.73.75 12.26c0 5.2 3.29 9.62 7.86 11.19.58.12.79-.26.79-.57v-2.1c-3.2.72-3.88-1.58-3.88-1.58-.52-1.36-1.27-1.72-1.27-1.72-1.04-.74.08-.72.08-.72 1.15.08 1.76 1.23 1.76 1.23 1.02 1.8 2.69 1.28 3.34.98.1-.77.4-1.28.72-1.58-2.55-.3-5.24-1.32-5.24-5.88 0-1.3.45-2.36 1.19-3.19-.12-.3-.52-1.5.12-3.13 0 0 .97-.32 3.18 1.22a10.6 10.6 0 0 1 5.8 0c2.2-1.54 3.17-1.22 3.17-1.22.64 1.63.24 2.83.12 3.13.74.83 1.18 1.89 1.18 3.19 0 4.57-2.69 5.58-5.25 5.88.41.37.78 1.1.78 2.22v3.29c0 .31.21.69.8.57a11.8 11.8 0 0 0 7.85-11.19C23.25 5.73 18.27.5 12 .5z"/></svg>
+         </a>
+         <a href="#" target="_blank" rel="noopener noreferrer" class="social-link text-green-400/60 hover:text-green-300 transition-colors" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.48 2.48 0 1 1 2.5 5.98 2.48 2.48 0 0 1 4.98 3.5zM3 8.75h3.96V21H3V8.75zm7.24 0h3.8v1.68h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-3.96v-5.4c0-1.29-.03-2.95-1.8-2.95-1.8 0-2.08 1.41-2.08 2.86V21h-3.79V8.75z"/></svg>
+         </a>
+         <a href="#" target="_blank" rel="noopener noreferrer" class="social-link text-green-400/60 hover:text-green-300 transition-colors" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 7.1c.01.16.01.32.01.48 0 4.9-3.73 10.55-10.55 10.55-2.1 0-4.05-.62-5.69-1.68.29.03.57.04.87.04 1.74 0 3.34-.59 4.61-1.59a3.72 3.72 0 0 1-3.47-2.58c.23.03.45.05.69.05.33 0 .66-.05.96-.12a3.71 3.71 0 0 1-2.97-3.64v-.05c.5.28 1.08.46 1.7.48a3.7 3.7 0 0 1-1.67-3.09c0-.69.19-1.34.51-1.9a10.54 10.54 0 0 0 7.66 3.88 3.7 3.7 0 0 1 6.3-3.37c.82-.16 1.6-.46 2.3-.88a3.71 3.71 0 0 1-1.63 2.05c.75-.09 1.46-.29 2.12-.57a7.93 7.93 0 0 1-1.87 1.95z"/></svg>
+         </a>
+         <a href="#" target="_blank" rel="noopener noreferrer" class="social-link text-green-400/60 hover:text-green-300 transition-colors" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 4.8-8-4.8V6l8 4.8L20 6v2.2z"/></svg>
+         </a>
+    </div>
+   </section>
+  </main>
+  <footer class="border-t border-green-900/30 py-6 text-center">
+   <p data-template-id="footer-text" class="canva-text text-sm text-green-600"></p>
+  </footer>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) e.target.querySelectorAll('.skill-bar').forEach(b => b.classList.add('animate'));
+        });
+    }, { threshold: 0.3 });
+    observer.observe(document.getElementById('skills-grid'));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+    });
+
+    // Update project card links from config
+    document.addEventListener('DOMContentLoaded', () => {
+        const projectLinks = {
+            'project-1-card': 'project-1-card-link',
+            'project-2-card': 'project-2-card-link',
+            'project-3-card': 'project-3-card-link'
+        };
+        Object.entries(projectLinks).forEach(([cardId, linkConfigId]) => {
+            const card = document.querySelector(`[data-template-id="${cardId}"]`);
+            const linkElement = document.querySelector(`[data-template-id="${linkConfigId}"]`);
+            if (card && linkElement && linkElement.textContent) {
+                card.href = linkElement.textContent;
+            }
+        });
+    });
+</script>
+</body>
+</html>
